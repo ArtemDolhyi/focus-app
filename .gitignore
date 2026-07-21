@@ -1,0 +1,13 @@
+node_modules
+dist
+*.local
+.DS_Store
+
+# Machine-local agent/editor settings
+.claude/settings.local.json
+
+# Bundled ambient tracks are Pixabay-licensed: free to use inside the app, but
+# not redistributable as standalone audio files, so they stay out of the repo.
+# The app falls back to Web Audio synthesis when they are absent — see
+# public/sounds/README.md for the track list and how to add your own.
+public/sounds/*.mp3

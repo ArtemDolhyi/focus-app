@@ -1,0 +1,108 @@
+@import "tailwindcss";
+
+:root {
+  --background: #000000;
+  --background-secondary: #090909;
+  --foreground: #f5f5f5;
+  --muted-foreground: #8a8a8a;
+  --border: #1c1c1c;
+  --accent: #f5f5f5;
+  --accent-foreground: #000000;
+  --font-app: system-ui, -apple-system, "Segoe UI", sans-serif;
+
+  --panel-pad: 1.5rem;
+  --row-pad-y: 0.55rem;
+  --control-gap: 1rem;
+}
+
+:root[data-background="soft"] {
+  --background: #0c0c0c;
+  --background-secondary: #141414;
+  --border: #242424;
+}
+
+:root[data-density="compact"] {
+  --panel-pad: 1rem;
+  --row-pad-y: 0.3rem;
+  --control-gap: 0.5rem;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-surface: var(--background-secondary);
+  --color-foreground: var(--foreground);
+  --color-muted: var(--muted-foreground);
+  --color-edge: var(--border);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --font-app: var(--font-app);
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-app);
+  -webkit-font-smoothing: antialiased;
+  overscroll-behavior: none;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+/* Thin, monochrome range inputs for volume sliders. */
+input[type="range"] {
+  appearance: none;
+  height: 2px;
+  border-radius: 1px;
+  background: var(--border);
+  cursor: pointer;
+}
+
+input[type="range"]::-webkit-slider-thumb {
+  appearance: none;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--foreground);
+  border: none;
+}
+
+input[type="range"]::-moz-range-thumb {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--foreground);
+  border: none;
+}
+
+input[type="date"] {
+  color-scheme: dark;
+}
+
+input[type="number"] {
+  appearance: textfield;
+}
+
+input[type="number"]::-webkit-inner-spin-button,
+input[type="number"]::-webkit-outer-spin-button {
+  appearance: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
